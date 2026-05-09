@@ -1,0 +1,41 @@
+SABD KIBANA dataset experiment results
+==================================================
+Extraction time: 2025-09-20 13:56:52
+Dataset: KIBANA
+Number of runs: 5
+
+Run 1 (result-logs/sabd_kibana_2025-09-20-13:11:14.log):
+  RR@1:  0.2717
+  RR@5:  0.4348
+  RR@10: 0.5109
+  RR@20: 0.5707
+  MAP:   0.3471
+
+Run 2 (result-logs/sabd_kibana_2025-09-20-13:06:27.log):
+  RR@1:  0.3043
+  RR@5:  0.5489
+  RR@10: 0.5870
+  RR@20: 0.6630
+  MAP:   0.4102
+
+Run 3 (result-logs/sabd_kibana_2025-09-20-13:01:36.log):
+  RR@1:  0.3207
+  RR@5:  0.5000
+  RR@10: 0.5815
+  RR@20: 0.6196
+  MAP:   0.3959
+
+Run 4 (result-logs/sabd_kibana_2025-09-20-12:56:52.log):
+  RR@1:  0.2663
+  RR@5:  0.4511
+  RR@10: 0.5109
+  RR@20: 0.5435
+  MAP:   0.3462
+
+Run 5 (result-logs/sabd_kibana_2025-09-20-12:52:23.log):
+  RR@1:  0.2989
+  RR@5:  0.5054
+  RR@10: 0.5707
+  RR@20: 0.6359
+  MAP:   0.3921
+

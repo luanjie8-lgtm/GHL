@@ -1,0 +1,16 @@
+# GNN and Graph Neural Network dependencies
+torch>=1.9.0
+torch-geometric>=2.0.0
+torch-scatter>=2.0.8
+torch-sparse>=0.6.15
+torch-cluster>=1.5.9
+torch-spline-conv>=1.2.1
+
+# Additional dependencies for graph processing
+networkx>=2.6.0
+scipy>=1.7.0
+numpy>=1.21.0
+
+# Optional: for advanced graph operations
+scikit-learn>=1.0.0
+matplotlib>=3.5.0

@@ -1,0 +1,273 @@
+{
+  "ablation_name": null,
+  "batch_size": 256,
+  "bug_database": "/root/autodl-fs/spark/spark_soft_clean.json",
+  "cache_folder": null,
+  "categorical": {
+    "activation": "relu",
+    "batch_normalization": false,
+    "bn_last_layer": false,
+    "dropout": 0.0,
+    "emb_size": 20,
+    "hidden_sizes": [
+      40
+    ],
+    "layer_norm": false,
+    "lexicons": "/root/autodl-fs/spark/categorical_lexicons.json"
+  },
+  "compare_aggregation": {
+    "aggregate": {
+      "bidirectional": true,
+      "dropout": 0.0,
+      "hidden_size": 150,
+      "layer_norm": false,
+      "model": "lstm",
+      "n_hops": 20,
+      "nfilters": 100,
+      "num_layers": 1,
+      "self_att_hidden": 50,
+      "window": [
+        3,
+        4,
+        5
+      ]
+    },
+    "bow": false,
+    "classifier": {
+      "batch_normalization": false,
+      "categorical_dropout": 0.0,
+      "categorical_hidden_layer": 80,
+      "dropout": 0.0,
+      "hadamard_diff_categorical": true,
+      "hadamard_diff_textual": true,
+      "hidden_size": [
+        512,
+        256
+      ],
+      "layer_norm": false,
+      "only_candidate": false,
+      "output_act": "sigmoid",
+      "textual_hidden_layer": 800
+    },
+    "extractor": {
+      "attention_dim": 128,
+      "attention_dropout": 0.1,
+      "attention_heads": 4,
+      "bidirectional": true,
+      "cnn_filters": 128,
+      "cnn_windows": [
+        3,
+        4,
+        5
+      ],
+      "dropout": 0.0,
+      "emb_dropout": 0.0,
+      "field_word_combination": "cat",
+      "filters": [
+        "TransformLowerCaseFilter"
+      ],
+      "gnn": {
+        "activation": "relu",
+        "aggregation": "mean",
+        "attention_dropout": 0.1,
+        "attention_heads": 8,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "layers": 3,
+        "normalization": "batch_norm",
+        "output_dim": 128,
+        "residual_connections": true,
+        "type": "graphsage"
+      },
+      "graph": {
+        "construction_strategy": "multi_modal",
+        "dim": 128,
+        "dropout": 0.2,
+        "edge_construction": {
+          "categorical_similarity": true,
+          "developer_assignment": true,
+          "semantic_threshold": 0.3,
+          "temporal_proximity": true
+        },
+        "emb_path": "/root/autodl-fs/spark/graph_with_enhanced_preprocessing/graph_emb.npy",
+        "enabled": true,
+        "graph_type": "heterogeneous",
+        "map_path": "/root/autodl-fs/spark/graph_with_enhanced_preprocessing/report_id_map.json",
+        "max_neighbors": 20,
+        "node_features": {
+          "categorical_features": true,
+          "semantic_similarity": true,
+          "text_embeddings": true
+        },
+        "self_loops": true
+      },
+      "graph_fusion": {
+        "attention_mechanism": "cross_attention",
+        "fusion_method": "adaptive_gate",
+        "fusion_weights": {
+          "graph_features": 0.35,
+          "text_features": 0.65
+        },
+        "gate_network": {
+          "activation": "relu",
+          "dropout": 0.1,
+          "hidden_layers": [
+            128,
+            64
+          ]
+        },
+        "normalization": "layer_norm"
+      },
+      "hidden_size": 150,
+      "layer_norm": false,
+      "lstm_hidden_size": 128,
+      "lstm_layers": 1,
+      "model": "linear",
+      "scaled_attention": true,
+      "txt_field_emb_size": 5,
+      "update_embedding": false,
+      "use_categorical": false,
+      "use_residual": true
+    },
+    "frequency": false,
+    "lexicon": "/root/autodl-fs/spark/glove_42B_300d_spark.lxc",
+    "matching": {
+      "attention": "dot_product",
+      "attention_hidden_size": 200,
+      "comparison_func": "submult+nn",
+      "comparison_hidden_size": 100,
+      "domain_aware_attention": true,
+      "domain_gate_hidden": 32,
+      "domain_gate_mode": "mul",
+      "dropout": 0.0,
+      "layer_norm": false,
+      "residual": true,
+      "scaled_attention": true,
+      "separate_alignment": false,
+      "separate_config": {
+        "categorical": {
+          "attention_hidden": 64,
+          "strategy": "semantic_similarity"
+        },
+        "description": {
+          "attention_hidden": 200,
+          "comparison_func": "submult+nn",
+          "strategy": "hierarchical_attention"
+        },
+        "summary": {
+          "attention_hidden": 150,
+          "comparison_func": "submult+nn",
+          "strategy": "soft_attention"
+        }
+      },
+      "separate_dropout": 0.1,
+      "separate_fusion_dropout": 0.1,
+      "separate_layer_norm": false,
+      "type": "full"
+    },
+    "norm_word_embedding": false,
+    "sent_representation": null,
+    "tokenizer": "white_space",
+    "word_embedding": "/root/autodl-fs/spark/glove_42B_300d_spark.npy"
+  },
+  "cuda": true,
+  "database_name": "spark",
+  "epochs": 60,
+  "fusion_weight": 0.38,
+  "l2": 0.0,
+  "llm_api_base": "http://127.0.0.1:8003/v1/internlm",
+  "llm_auto_mode": false,
+  "llm_diversify_tail": true,
+  "llm_fusion_mode": "score",
+  "llm_gating_threshold": 0.14,
+  "llm_model_name": "internlm2-chat-7b",
+  "llm_prompt_style": "simple",
+  "llm_special_token_boost": false,
+  "llm_topn": 60,
+  "llm_use_bm25_prior": true,
+  "llm_use_rrf": true,
+  "load": null,
+  "loss": "bce",
+  "lr": 0.001,
+  "lr_scheduler": {
+    "decay": 1,
+    "min_lr": 1e-06,
+    "step_size": 1,
+    "type": "cosine",
+    "warmup_epochs": 5
+  },
+  "margin": 0,
+  "neg_pair_generator": {
+    "enable_hard_mining": true,
+    "enable_hierarchical_mining": true,
+    "hard_negative_ratio": 0.3,
+    "hierarchical_ratios": {
+      "level1_ratio": 0.2,
+      "level2_ratio": 0.2,
+      "level3_ratio": 0.1
+    },
+    "hierarchical_thresholds": {
+      "level1": {
+        "high": 0.6,
+        "low": 0.05
+      },
+      "level2": {
+        "high": 0.8,
+        "low": 0.2
+      },
+      "level3": {
+        "high": 0.95,
+        "low": 0.5
+      }
+    },
+    "k": 0,
+    "level_specific_strategies": {
+      "level1": "semantic_similarity",
+      "level2": "structural_similarity",
+      "level3": "keyword_overlap"
+    },
+    "n_tries": 150,
+    "pre_list_file": null,
+    "preselected_length": null,
+    "random_anchor": true,
+    "rate": 1,
+    "similarity_threshold_high": 0.9,
+    "similarity_threshold_low": 0.1,
+    "training": "/root/autodl-fs/spark/training_spark.txt",
+    "type": "non_negative"
+  },
+  "optimizer": "adam",
+  "pair_test_dataset": null,
+  "pairs_training": "/root/autodl-fs/spark/training_spark_pairs_random_1.txt",
+  "pairs_validation": "/root/autodl-fs/spark/validation_spark_pairs_random_1.txt",
+  "random_switch": true,
+  "ranking_batch_size": 512,
+  "ranking_n_workers": 4,
+  "ranking_result_file": null,
+  "recall_estimation": null,
+  "recall_estimation_train": null,
+  "recall_rate": {
+    "dataset": "/root/autodl-fs/spark/test_spark.txt",
+    "group_by_master": true,
+    "result_file": null,
+    "type": "sun2011",
+    "window": 365
+  },
+  "rep": {
+    "input": null,
+    "k": 1000,
+    "model": null,
+    "neg_training": 10000,
+    "rate": 1,
+    "training": null
+  },
+  "rr_scorer": "general",
+  "rr_train_epoch": 60,
+  "rr_val_epoch": 60,
+  "sample_size_rr_tr": 0,
+  "sample_size_rr_val": 0,
+  "save": null,
+  "save_by_epoch": null,
+  "seed": 731545907,
+  "use_llm_rerank": true
+}

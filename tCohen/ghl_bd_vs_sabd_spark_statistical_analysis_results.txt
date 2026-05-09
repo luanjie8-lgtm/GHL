@@ -1,0 +1,67 @@
+GHL_BD vs SABD: statistical significance analysis results (Spark dataset)
+================================================================================
+Analysis time: 2025-09-21T07:41:51
+Data description:
+- GHL_BD: 5 independent runs, Spark dataset
+- SABD: 5 independent runs, Spark dataset
+- Both groups show variability (t-test assumptions satisfied)
+
+Detailed results:
+--------------------------------------------------------------------------------
+RR@1:
+  GHL_BD: 0.3136 ± 0.0229
+  SABD: 0.2173 ± 0.0168
+  Difference: 0.0963
+  t-statistic: 6.7855
+  p-value: 0.0001
+  Cohen's d: 4.2915
+  Significance: highly significant (p < 0.001)
+  Effect size: very large effect
+
+RR@5:
+  GHL_BD: 0.4988 ± 0.0148
+  SABD: 0.3556 ± 0.0181
+  Difference: 0.1432
+  t-statistic: 12.2296
+  p-value: 0.0000
+  Cohen's d: 7.7346
+  Significance: highly significant (p < 0.001)
+  Effect size: very large effect
+
+RR@10:
+  GHL_BD: 0.5457 ± 0.0121
+  SABD: 0.3901 ± 0.0148
+  Difference: 0.1556
+  t-statistic: 16.2767
+  p-value: 0.0000
+  Cohen's d: 10.2943
+  Significance: highly significant (p < 0.001)
+  Effect size: very large effect
+
+RR@20:
+  GHL_BD: 0.6074 ± 0.0144
+  SABD: 0.4395 ± 0.0288
+  Difference: 0.1679
+  t-statistic: 10.4419
+  p-value: 0.0000
+  Cohen's d: 6.6040
+  Significance: highly significant (p < 0.001)
+  Effect size: very large effect
+
+MAP:
+  GHL_BD: 0.4018 ± 0.0125
+  SABD: 0.2791 ± 0.0134
+  Difference: 0.1227
+  t-statistic: 13.4039
+  p-value: 0.0000
+  Cohen's d: 8.4774
+  Significance: highly significant (p < 0.001)
+  Effect size: very large effect
+
+Summary:
+--------------------------------------------------------------------------------
+RR@1: highly significant (p < 0.001), very large effect
+RR@5: highly significant (p < 0.001), very large effect
+RR@10: highly significant (p < 0.001), very large effect
+RR@20: highly significant (p < 0.001), very large effect
+MAP: highly significant (p < 0.001), very large effect

@@ -1,0 +1,377 @@
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": null, "bug_database": "/root/autodl-fs/spark/spark_soft_clean.json", "database_name": "ghl_bd_spark_ablation_baseline", "ablation_name": null, "epochs": 12, "lr": 0.001, "l2": 0.0, "batch_size": 256, "ranking_batch_size": 512, "ranking_n_workers": 2, "cuda": true, "cache_folder": null, "pairs_training": "/root/autodl-fs/spark/training_spark_pairs_random_1.txt", "pairs_validation": "/root/autodl-fs/spark/validation_spark_pairs_random_1.txt", "neg_pair_generator": {"type": "non_negative", "training": "/root/autodl-fs/spark/training_spark.txt", "rate": 1, "pre_list_file": null, "k": 0, "n_tries": 15, "preselected_length": null, "random_anchor": true, "enable_hard_mining": false, "hard_negative_ratio": 0.7, "similarity_threshold_low": 0.3, "similarity_threshold_high": 0.7, "enable_hierarchical_mining": false, "hierarchical_ratios": {"level1_ratio": 0.3, "level2_ratio": 0.3, "level3_ratio": 0.1}, "hierarchical_thresholds": {"level1": {"low": 0.1, "high": 0.4}, "level2": {"low": 0.4, "high": 0.7}, "level3": {"low": 0.7, "high": 0.9}}, "level_specific_strategies": {"level1": "semantic_similarity", "level2": "structural_similarity", "level3": "keyword_overlap"}}, "loss": "bce", "margin": 0, "categorical": {"lexicons": "/root/autodl-fs/spark/categorical_lexicons.json", "bn_last_layer": false, "emb_size": 20, "hidden_sizes": [40], "dropout": 0.0, "activation": "relu", "batch_normalization": false, "layer_norm": false}, "compare_aggregation": {"word_embedding": "/root/autodl-fs/spark/glove_42B_300d_spark.npy", "norm_word_embedding": false, "lexicon": "/root/autodl-fs/spark/glove_42B_300d_spark.lxc", "sent_representation": null, "tokenizer": "white_space", "bow": false, "frequency": false, "extractor": {"update_embedding": false, "filters": ["TransformLowerCaseFilter"], "hidden_size": 150, "dropout": 0.0, "layer_norm": false, "txt_field_emb_size": 5, "field_word_combination": "cat", "emb_dropout": 0.0, "scaled_attention": true, "model": "linear", "use_categorical": false, "bidirectional": true, "lstm_hidden_size": 128, "lstm_layers": 1, "cnn_filters": 128, "cnn_windows": [3, 4, 5], "attention_heads": 4, "attention_dim": 128, "attention_dropout": 0.1, "use_residual": true, "graph": {"enabled": false, "emb_path": null, "map_path": null, "dim": 0, "dropout": 0.0, "construction_strategy": "multi_modal", "node_features": {"text_embeddings": true, "categorical_features": true, "semantic_similarity": true}, "edge_construction": {"semantic_threshold": 0.3, "categorical_similarity": true, "temporal_proximity": true, "developer_assignment": true}, "graph_type": "heterogeneous", "max_neighbors": 20, "self_loops": true}, "gnn": {"type": "graphsage", "layers": 3, "hidden_dim": 128, "output_dim": 128, "dropout": 0.2, "activation": "relu", "aggregation": "mean", "normalization": "batch_norm", "residual_connections": true, "attention_heads": 8, "attention_dropout": 0.1}, "graph_fusion": {"fusion_method": "adaptive_gate", "gate_network": {"hidden_layers": [128, 64], "activation": "relu", "dropout": 0.1}, "fusion_weights": {"text_features": 0.6, "graph_features": 0.4}, "attention_mechanism": "cross_attention", "normalization": "layer_norm"}}, "matching": {"type": "full", "scaled_attention": true, "comparison_hidden_size": 100, "dropout": 0.0, "residual": true, "layer_norm": false, "attention_hidden_size": 200, "attention": "dot_product", "comparison_func": "submult+nn", "domain_aware_attention": false, "domain_gate_mode": "mul", "domain_gate_hidden": 32, "separate_alignment": false, "separate_config": {"summary": {"strategy": "soft_attention", "attention_hidden": 150, "comparison_func": "submult+nn"}, "description": {"strategy": "hierarchical_attention", "attention_hidden": 200, "comparison_func": "submult+nn"}, "categorical": {"strategy": "semantic_similarity", "attention_hidden": 64}}, "separate_fusion_dropout": 0.1, "separate_layer_norm": false, "separate_dropout": 0.1}, "aggregate": {"model": "lstm", "window": [3, 4, 5], "nfilters": 100, "hidden_size": 150, "dropout": 0.0, "bidirectional": true, "num_layers": 1, "self_att_hidden": 50, "layer_norm": false, "n_hops": 20}, "classifier": {"hidden_size": [300], "output_act": "sigmoid", "hadamard_diff_textual": true, "hadamard_diff_categorical": true, "textual_hidden_layer": 600, "categorical_hidden_layer": 40, "categorical_dropout": 0.0, "dropout": 0.0, "only_candidate": false, "layer_norm": false, "batch_normalization": false}}, "random_switch": true, "recall_estimation_train": null, "recall_estimation": null, "sample_size_rr_tr": 0, "sample_size_rr_val": 0, "rr_val_epoch": 100, "rr_train_epoch": 100, "ranking_result_file": null, "optimizer": "adam", "lr_scheduler": null, "save": null, "save_by_epoch": null, "load": null, "recall_rate": {"type": "sun2011", "dataset": "/root/autodl-fs/spark/test_spark.txt", "result_file": null, "group_by_master": true, "window": 365}, "pair_test_dataset": null, "rep": {"model": null, "input": null, "training": null, "rate": 1, "neg_training": 10000, "k": 1000}, "rr_scorer": "general", "use_llm_rerank": false, "llm_api_base": null, "llm_model_name": "qwen2.5-7b-instruct", "llm_topn": 50, "fusion_weight": 0.5, "llm_fusion_mode": "score", "llm_gating_threshold": 0.15, "llm_use_bm25_prior": false, "llm_use_rrf": false, "llm_diversify_tail": false, "llm_special_token_boost": false, "llm_auto_mode": false, "llm_prompt_style": "simple", "seed": 731545907}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "It started at: 2025-09-21 16:29:03.346704"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Turning CUDA on"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Using Categorical Information."}
+The unknown symbol of the lexicon '' wasn't defined.
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Lexicon size: 16260"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Word Embedding size: 300"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Use white space tokenizer to tokenize summary information"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "BoW=False and TF=False"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Using Summary and Description information."}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Using BCE Loss: margin=0"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Non Negative Pair Generator"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Using the following dataset to generate negative examples: Database: spark; Order by Date; Master report is the newest oneWe keep nested master reports; Database: spark; Order by Date; Master report is the newest oneWe keep nested master reports;. Number of bugs in the training: 6738"}
+{"asctime": "2025-09-21 16:29:03", "levelname": "INFO", "message": "Hard negative mining: enabled=False, ratio=0.7, thresholds=[0.3, 0.7]"}
+{"asctime": "2025-09-21 16:29:04", "levelname": "INFO", "message": "Training size: 838"}
+{"asctime": "2025-09-21 16:29:04", "levelname": "INFO", "message": "Validation size: 26"}
+{"asctime": "2025-09-21 16:29:04", "levelname": "INFO", "message": "Adam"}
+{"asctime": "2025-09-21 16:29:04", "levelname": "INFO", "message": "Scheduler: Constant"}
+{"asctime": "2025-09-21 16:29:04", "levelname": "INFO", "message": "Epoch: 1"}
+{"asctime": "2025-09-21 16:29:04", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6873508353221957, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 582.2863779067993, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 1, "value": 0.6948524796023858, "sum": 582.2863779067993, "num_example": 838}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.48920627311761167, 0.5096103741047205], "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 419, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 1, "value": 0.5, "num_correct": 419, "num_example": 838}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6740>", "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6740>", "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 1, "value": 0.5, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6740>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6740>"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 1, "value": 0.6873508353221957, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6740>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6740>"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 1.0, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 17.932512283325195, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 1, "value": 0.6897120108971229, "sum": 17.932512283325195, "num_example": 26}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.5152488121619592, 0.48062926072340745], "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 13, "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 1, "value": 0.5, "num_correct": 13, "num_example": 26}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517ae30>", "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5f00>", "epoch": 1}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 1, "value": 0.5, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5f00>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5f00>"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 1, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5f00>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5f00>"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 419, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": "Epoch: 2"}
+{"asctime": "2025-09-21 16:29:05", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6133651551312649, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 569.697395324707, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 2, "value": 0.6798298273564523, "sum": 569.697395324707, "num_example": 838}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.49081730899492143, 0.49499536300331426], "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 531, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 2, "value": 0.6336515513126492, "num_correct": 531, "num_example": 838}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517ba30>", "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5840>", "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 2, "value": 0.6393034825870647, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5840>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5840>"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 2, "value": 0.6133651551312649, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5840>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5840>"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.7692307692307693, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 17.420806884765625, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 2, "value": 0.6700310340294471, "sum": 17.420806884765625, "num_example": 26}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.4879030447739821, 0.4872251290541429], "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 18, "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 2, "value": 0.6923076923076923, "num_correct": 18, "num_example": 26}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bd60>", "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>", "epoch": 2}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 2, "value": 0.6666666666666666, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 2, "value": 0.7692307692307693, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 838, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": "Epoch: 3"}
+{"asctime": "2025-09-21 16:29:06", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6873508353221957, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 512.4090353250504, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 3, "value": 0.6114666292661699, "sum": 512.4090353250504, "num_example": 838}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.44780138967145316, 0.45712298937230805], "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 641, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 3, "value": 0.7649164677804295, "num_correct": 641, "num_example": 838}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a3e0>", "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b4430>", "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 3, "value": 0.8135593220338984, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b4430>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b4430>"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 3, "value": 0.6873508353221957, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b4430>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b4430>"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.38461538461538464, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 15.647136688232422, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 3, "value": 0.6018129495474008, "sum": 15.647136688232422, "num_example": 26}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.321650871863732, 0.5301673228924091], "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 18, "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 3, "value": 0.6923076923076923, "num_correct": 18, "num_example": 26}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b8b0>", "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b8b0>", "epoch": 3}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 3, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b8b0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b8b0>"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 3, "value": 0.38461538461538464, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b8b0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b8b0>"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 1257, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": "Epoch: 4"}
+{"asctime": "2025-09-21 16:29:07", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.7517899761336515, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 374.1324187517166, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 4, "value": 0.4464587335939339, "sum": 374.1324187517166, "num_example": 838}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.32943591639079456, 0.30903587022658463], "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 666, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 4, "value": 0.7947494033412887, "num_correct": 666, "num_example": 838}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bb50>", "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6ce0>", "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 4, "value": 0.8224543080939948, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6ce0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6ce0>"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 4, "value": 0.7517899761336515, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6ce0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6ce0>"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.15384615384615385, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 34.546630859375, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 4, "value": 1.3287165715144231, "sum": 34.546630859375, "num_example": 26}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.024990753485606268, 0.8156149937556341], "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 15, "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 4, "value": 0.5769230769230769, "num_correct": 15, "num_example": 26}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b6a0>", "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b6a0>", "epoch": 4}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 4, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b6a0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b6a0>"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 4, "value": 0.15384615384615385, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b6a0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b6a0>"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 1676, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": "Epoch: 5"}
+{"asctime": "2025-09-21 16:29:08", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6992840095465394, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 524.1073400974274, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 5, "value": 0.6254264201639945, "sum": 524.1073400974274, "num_example": 838}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.26646135302887325, 0.3064580071797519], "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 616, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 5, "value": 0.7350835322195705, "num_correct": 616, "num_example": 838}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b010>", "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>", "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 5, "value": 0.7532133676092545, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 5, "value": 0.6992840095465394, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b7760>"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.5384615384615384, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 12.675164222717285, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 5, "value": 0.4875063162583571, "sum": 12.675164222717285, "num_example": 26}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.2215732427743765, 0.4151952083294208], "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 19, "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 5, "value": 0.7307692307692307, "num_correct": 19, "num_example": 26}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b250>", "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b250>", "epoch": 5}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 5, "value": 0.875, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b250>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b250>"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 5, "value": 0.5384615384615384, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b250>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b250>"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 2095, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": "Epoch: 6"}
+{"asctime": "2025-09-21 16:29:09", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6801909307875895, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 313.82635033130646, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 6, "value": 0.37449445146933946, "sum": 313.82635033130646, "num_example": 838}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.15044746649293742, 0.33284632971861483], "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 690, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 6, "value": 0.8233890214797136, "num_correct": 690, "num_example": 838}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bf40>", "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bf40>", "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 6, "value": 0.9531772575250836, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bf40>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bf40>"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 6, "value": 0.6801909307875895, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bf40>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517bf40>"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.46153846153846156, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 14.514318466186523, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 6, "value": 0.5582430179302509, "sum": 14.514318466186523, "num_example": 26}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.1750199978168194, 0.5206341743469238], "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 19, "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 6, "value": 0.7307692307692307, "num_correct": 19, "num_example": 26}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "epoch": 6}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 6, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 6, "value": 0.46153846153846156, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 2514, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": "Epoch: 7"}
+{"asctime": "2025-09-21 16:29:10", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.8424821002386634, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 274.59668803215027, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 7, "value": 0.3276810119715397, "sum": 274.59668803215027, "num_example": 838}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.26275978224943247, 0.22427845001220703], "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 740, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 7, "value": 0.883054892601432, "num_correct": 740, "num_example": 838}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03601982b0>", "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b790>", "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 7, "value": 0.9168831168831169, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b790>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b790>"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 7, "value": 0.8424821002386634, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b790>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b790>"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.9230769230769231, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 11.032955169677734, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 7, "value": 0.4243444296029898, "sum": 11.032955169677734, "num_example": 26}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.3770620639507587, 0.24884849328261155], "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 20, "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 7, "value": 0.7692307692307693, "num_correct": 20, "num_example": 26}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198460>", "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517afb0>", "epoch": 7}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 7, "value": 0.7058823529411765, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517afb0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517afb0>"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 7, "value": 0.9230769230769231, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517afb0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517afb0>"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 2933, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": "Epoch: 8"}
+{"asctime": "2025-09-21 16:29:11", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.9236276849642004, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 245.088791847229, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 8, "value": 0.29246872535468854, "sum": 245.088791847229, "num_example": 838}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.28095631952217487, 0.15319141169436506], "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 749, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 8, "value": 0.8937947494033412, "num_correct": 749, "num_example": 838}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198730>", "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517af50>", "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 8, "value": 0.8716216216216216, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517af50>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517af50>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 8, "value": 0.9236276849642004, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517af50>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517af50>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.5384615384615384, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 12.470793724060059, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 8, "value": 0.4796459124638484, "sum": 12.470793724060059, "num_example": 26}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.1256269491635836, 0.441644155062162], "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 20, "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 8, "value": 0.7692307692307693, "num_correct": 20, "num_example": 26}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198430>", "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198430>", "epoch": 8}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 8, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198430>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198430>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 8, "value": 0.5384615384615384, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198430>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198430>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 3352, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": "Epoch: 9"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.7995226730310262, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 229.75437328219414, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 9, "value": 0.27416989651813145, "sum": 229.75437328219414, "num_example": 838}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.13219727536658968, 0.226189194544972], "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 737, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 9, "value": 0.8794749403341289, "num_correct": 737, "num_example": 838}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198be0>", "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 9, "value": 0.9517045454545454, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 9, "value": 0.7995226730310262, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a950>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6923076923076923, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 8.913115501403809, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 9, "value": 0.34281213466937727, "sum": 8.913115501403809, "num_example": 26}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.1567514676314134, 0.2943411973806528], "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 22, "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 9, "value": 0.8461538461538461, "num_correct": 22, "num_example": 26}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198520>", "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198520>", "epoch": 9}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 9, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198520>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198520>"}
+{"asctime": "2025-09-21 16:29:12", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 9, "value": 0.6923076923076923, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198520>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f0360198520>"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 3771, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": "Epoch: 10"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.9093078758949881, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 180.34591883420944, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 10, "value": 0.21520992700979646, "sum": 180.34591883420944, "num_example": 838}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.16500211501747442, 0.1071901810766689], "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 764, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 10, "value": 0.9116945107398569, "num_correct": 764, "num_example": 838}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b43d0>", "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b43d0>", "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 10, "value": 0.9136690647482014, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b43d0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b43d0>"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 10, "value": 0.9093078758949881, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b43d0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b43d0>"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.6923076923076923, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 7.890510082244873, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 10, "value": 0.3034811570094182, "sum": 7.890510082244873, "num_example": 26}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.13464472844050482, 0.25970882635850173], "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 22, "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 10, "value": 0.8461538461538461, "num_correct": 22, "num_example": 26}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517ad40>", "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6830>", "epoch": 10}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 10, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6830>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6830>"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 10, "value": 0.6923076923076923, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6830>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b6830>"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 4190, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": "Epoch: 11"}
+{"asctime": "2025-09-21 16:29:13", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.9021479713603818, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 149.74061180651188, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 11, "value": 0.178688080914692, "sum": 149.74061180651188, "num_example": 838}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.0971744103192714, 0.11232443072061835], "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 774, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 11, "value": 0.9236276849642004, "num_correct": 774, "num_example": 838}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517a650>", "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03b32ee560>", "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 11, "value": 0.942643391521197, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03b32ee560>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03b32ee560>"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 11, "value": 0.9021479713603818, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03b32ee560>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03b32ee560>"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.7692307692307693, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 6.523257255554199, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 11, "value": 0.2508945098290077, "sum": 6.523257255554199, "num_example": 26}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.15868106255164513, 0.2010206259213961], "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 23, "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 11, "value": 0.8846153846153846, "num_correct": 23, "num_example": 26}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517acb0>", "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5060>", "epoch": 11}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 11, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5060>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5060>"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 11, "value": 0.7692307692307693, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5060>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f03751b5060>"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": "Hard negative mining stats: {'total_generated': 0, 'hard_negatives_used': 0, 'random_negatives_used': 4609, 'cache_hits': 0, 'hierarchical_stats': {'level1_count': 0, 'level2_count': 0, 'level3_count': 0, 'level1_success_rate': 0.0, 'level2_success_rate': 0.0, 'level3_success_rate': 0.0}}"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": "Epoch: 12"}
+{"asctime": "2025-09-21 16:29:14", "levelname": "INFO", "message": "LR: 0.001"}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.9451073985680191, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 140.70136630535126, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 838, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "training_loss", "epoch": 12, "value": 0.16790139177249552, "sum": 140.70136630535126, "num_example": 838}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "training_dist_target", "value": [0.1176622716225417, 0.07754157664952244], "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 785, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "training_acc", "epoch": 12, "value": 0.9367541766109785, "num_correct": 785, "num_example": 838}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b940>", "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b940>", "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "training_precision", "epoch": 12, "value": 0.9295774647887324, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b940>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b940>"}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "training_recall", "epoch": 12, "value": 0.9451073985680191, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b940>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b940>"}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "value", "value": 0.7692307692307693, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "sum", "value": 6.447482585906982, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "num_example", "value": 26, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_loss", "epoch": 12, "value": 0.24798009945796087, "sum": 6.447482585906982, "num_example": 26}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_dist_target", "value": [0.08794237100161038, 0.23677866275493914], "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "num_correct", "value": 23, "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_acc", "epoch": 12, "value": 0.8846153846153846, "num_correct": 23, "num_example": 26}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "positive", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b3d0>", "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "total", "value": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b3d0>", "epoch": 12}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_precision", "epoch": 12, "value": 1.0, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b3d0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b3d0>"}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": null, "type": "metric", "label": "validation_recall", "epoch": 12, "value": 0.7692307692307693, "positive": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b3d0>", "total": "<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7f037517b3d0>"}
+{"asctime": "2025-09-21 16:29:15", "levelname": "INFO", "message": "Calculating recall rate: sun2011"}
+Bug 13278676 has 0 candidates!
+Recommendation list of 13278676 is empty. Consider it as miss.
+Bug 13278987 has 0 candidates!
+Recommendation list of 13278987 is empty. Consider it as miss.
+Bug 13281082 has 0 candidates!
+Recommendation list of 13281082 is empty. Consider it as miss.
+Bug 13282253 has 0 candidates!
+Recommendation list of 13282253 is empty. Consider it as miss.
+Bug 13297297 has 0 candidates!
+Recommendation list of 13297297 is empty. Consider it as miss.
+Bug 13298609 has 0 candidates!
+Recommendation list of 13298609 is empty. Consider it as miss.
+Bug 13299388 has 0 candidates!
+Recommendation list of 13299388 is empty. Consider it as miss.
+Bug 13300202 has 0 candidates!
+Recommendation list of 13300202 is empty. Consider it as miss.
+Bug 13300575 has 0 candidates!
+Recommendation list of 13300575 is empty. Consider it as miss.
+Bug 13303349 has 0 candidates!
+Recommendation list of 13303349 is empty. Consider it as miss.
+Bug 13304685 has 0 candidates!
+Recommendation list of 13304685 is empty. Consider it as miss.
+Bug 13311700 has 0 candidates!
+Recommendation list of 13311700 is empty. Consider it as miss.
+Bug 13312814 has 0 candidates!
+Recommendation list of 13312814 is empty. Consider it as miss.
+Bug 13320267 has 0 candidates!
+Recommendation list of 13320267 is empty. Consider it as miss.
+Bug 13324339 has 0 candidates!
+Recommendation list of 13324339 is empty. Consider it as miss.
+Bug 13334539 has 0 candidates!
+Recommendation list of 13334539 is empty. Consider it as miss.
+Bug 13346679 has 0 candidates!
+Recommendation list of 13346679 is empty. Consider it as miss.
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": "[] Throughput: 1.8432111200670873 bugs per second (bugs=81 ,seconds=43.94504737854004)"}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 1, "rate": 0.18518518518518517, "hit": 15, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 2, "rate": 0.2345679012345679, "hit": 19, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 3, "rate": 0.2716049382716049, "hit": 22, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 4, "rate": 0.32098765432098764, "hit": 26, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 5, "rate": 0.3333333333333333, "hit": 27, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 6, "rate": 0.3333333333333333, "hit": 27, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 7, "rate": 0.345679012345679, "hit": 28, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 8, "rate": 0.37037037037037035, "hit": 30, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 9, "rate": 0.37037037037037035, "hit": 30, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 10, "rate": 0.37037037037037035, "hit": 30, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 11, "rate": 0.37037037037037035, "hit": 30, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 12, "rate": 0.37037037037037035, "hit": 30, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 13, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 14, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 15, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 16, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 17, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 18, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 19, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "recall_rate", "k": 20, "rate": 0.38271604938271603, "hit": 31, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": null, "type": "metric", "label": "MAP", "value": 0.24776272285827236, "sum": 20.06878055152006, "total": 81, "epoch": 0}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": "[4, 729, 1, 7, 37, inf, inf, inf, 5, 13, inf, 237, 1, 1, 2161, 8, 3, 1406, 129, 1, 1, 21, 1, 89, inf, 4, 22, 155, 200, inf, 3, inf, inf, 3, inf, 69, inf, 608, inf, 1, 77, 22, 1, inf, 967, 1, 1, 27, inf, 497, 1159, 31, 1, 238, 1, 1, inf, 2, 55, 385, 2, 481, inf, 1, 265, 191, 35, 603, 4, 105, 207, inf, 99, 2, 1, 432, 4, 1187, 2, 8, inf]"}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": "It completed at: 2025-09-21 16:29:59.466602"}
+{"asctime": "2025-09-21 16:29:59", "levelname": "INFO", "message": "Completed after: 0:00:56.119898"}

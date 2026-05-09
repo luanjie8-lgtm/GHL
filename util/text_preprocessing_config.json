@@ -1,0 +1,35 @@
+{
+  "text_preprocessing": {
+    "use_stopwords": true,
+    "use_stemming": false,
+    "use_lemmatization": true,
+    "min_token_length": 2,
+    "max_token_length": 50,
+    "remove_numbers": false,
+    "remove_punctuation": false,
+    "clean_code_patterns": true,
+    "domain_specific_stopwords": [
+      "bug", "error", "issue", "problem", "fix", "crash", "fail", "exception",
+      "null", "undefined", "none", "true", "false", "test", "unit", "integration",
+      "spark", "hadoop", "java", "scala", "python", "sql", "api", "method",
+      "class", "function", "variable", "parameter", "argument", "return", "void"
+    ],
+    "code_patterns": {
+      "remove_java_classes": true,
+      "remove_java_methods": true,
+      "remove_imports": true,
+      "remove_packages": true,
+      "remove_annotations": true,
+      "remove_stack_traces": true
+    },
+    "cleaning_rules": {
+      "min_sentence_length": 10,
+      "min_tokens_per_sentence": 3,
+      "max_punctuation_ratio": 0.3,
+      "remove_urls": true,
+      "remove_emails": true,
+      "remove_timestamps": true,
+      "remove_dates": true
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "artifacts": [],
+  "command": "main",
+  "experiment": {
+    "base_dir": "/root/autodl-tmp/GHL/experiments",
+    "dependencies": [
+      "nltk==3.9.1",
+      "numpy==1.26.4",
+      "pytorch-ignite==0.5.2",
+      "sacred==0.8.7",
+      "torch==2.8.0"
+    ],
+    "mainfile": "sabd.py",
+    "name": "ghl_bd",
+    "repositories": [],
+    "sources": [
+      [
+        "sabd.py",
+        "_sources/sabd_c7614492b5e1304a68189b3c6c31d400.py"
+      ]
+    ]
+  },
+  "heartbeat": "2025-09-21T08:51:31.227622",
+  "host": {
+    "ENV": {},
+    "cpu": "Intel(R) Xeon(R) Platinum 8474C",
+    "gpus": {
+      "driver_version": "550.78",
+      "gpus": [
+        {
+          "model": "NVIDIA GeForce RTX 4090 D",
+          "persistence_mode": true,
+          "total_memory": 24564
+        }
+      ]
+    },
+    "hostname": "autodl-container-d0924aa0f1-6c993317",
+    "os": [
+      "Linux",
+      "Linux-5.15.0-94-generic-x86_64-with-glibc2.35"
+    ],
+    "python_version": "3.10.8"
+  },
+  "meta": {
+    "command": "main",
+    "config_updates": {
+      "database_name": "ghl_bd_spark_ablation_llm_only",
+      "seed": 731545907
+    },
+    "named_configs": [
+      "json_parameters/ghl_bd_spark_ablation_llm_only.json"
+    ],
+    "options": {
+      "--beat-interval": null,
+      "--capture": null,
+      "--comment": null,
+      "--debug": false,
+      "--enforce_clean": false,
+      "--file_storage": "experiments",
+      "--force": false,
+      "--help": false,
+      "--id": null,
+      "--loglevel": null,
+      "--mongo_db": null,
+      "--name": null,
+      "--pdb": false,
+      "--print-config": false,
+      "--priority": null,
+      "--queue": false,
+      "--s3": null,
+      "--sql": null,
+      "--tiny_db": null,
+      "--unobserved": false,
+      "COMMAND": null,
+      "UPDATE": [
+        "json_parameters/ghl_bd_spark_ablation_llm_only.json",
+        "seed=731545907",
+        "database_name=ghl_bd_spark_ablation_llm_only"
+      ],
+      "help": false,
+      "with": true
+    }
+  },
+  "resources": [],
+  "result": null,
+  "start_time": "2025-09-21T08:30:37.474222",
+  "status": "COMPLETED",
+  "stop_time": "2025-09-21T08:51:31.224656"
+}

@@ -1,0 +1,41 @@
+SABD SPARK dataset experiment results
+==================================================
+Extraction time: 2025-09-20 13:56:52
+Dataset: SPARK
+Number of runs: 5
+
+Run 1 (result-logs/sabd_spark_2025-09-20-12:50:45.log):
+  RR@1:  0.2346
+  RR@5:  0.3457
+  RR@10: 0.3827
+  RR@20: 0.4691
+  MAP:   0.2889
+
+Run 2 (result-logs/sabd_spark_2025-09-20-12:49:13.log):
+  RR@1:  0.2222
+  RR@5:  0.3457
+  RR@10: 0.3827
+  RR@20: 0.4198
+  MAP:   0.2741
+
+Run 3 (result-logs/sabd_spark_2025-09-20-12:47:41.log):
+  RR@1:  0.1975
+  RR@5:  0.3827
+  RR@10: 0.4074
+  RR@20: 0.4691
+  MAP:   0.2854
+
+Run 4 (result-logs/sabd_spark_2025-09-20-12:46:11.log):
+  RR@1:  0.2346
+  RR@5:  0.3704
+  RR@10: 0.4074
+  RR@20: 0.4444
+  MAP:   0.2919
+
+Run 5 (result-logs/sabd_spark_2025-09-20-12:44:39.log):
+  RR@1:  0.1975
+  RR@5:  0.3333
+  RR@10: 0.3704
+  RR@20: 0.3951
+  MAP:   0.2552
+

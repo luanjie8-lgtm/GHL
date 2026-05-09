@@ -1,0 +1,271 @@
+{
+  "batch_size": 512,
+  "bug_database": "/root/autodl-fs/kibana/kibana_soft_clean.json",
+  "cache_folder": null,
+  "categorical": {
+    "activation": "relu",
+    "batch_normalization": false,
+    "bn_last_layer": false,
+    "dropout": 0.0,
+    "emb_size": 20,
+    "hidden_sizes": [
+      40
+    ],
+    "layer_norm": false,
+    "lexicons": "/root/autodl-fs/kibana/categorical_lexicons.json"
+  },
+  "compare_aggregation": {
+    "aggregate": {
+      "bidirectional": true,
+      "dropout": 0.0,
+      "hidden_size": 150,
+      "layer_norm": false,
+      "model": "lstm",
+      "n_hops": 20,
+      "nfilters": 100,
+      "num_layers": 1,
+      "self_att_hidden": 50,
+      "window": [
+        3,
+        4,
+        5
+      ]
+    },
+    "bow": false,
+    "classifier": {
+      "batch_normalization": false,
+      "categorical_dropout": 0.0,
+      "categorical_hidden_layer": 40,
+      "dropout": 0.0,
+      "hadamard_diff_categorical": true,
+      "hadamard_diff_textual": true,
+      "hidden_size": [
+        300
+      ],
+      "layer_norm": false,
+      "only_candidate": false,
+      "output_act": "sigmoid",
+      "textual_hidden_layer": 600
+    },
+    "extractor": {
+      "attention_dim": 128,
+      "attention_dropout": 0.1,
+      "attention_heads": 4,
+      "bidirectional": true,
+      "cnn_filters": 128,
+      "cnn_windows": [
+        3,
+        4,
+        5
+      ],
+      "dropout": 0.0,
+      "emb_dropout": 0.0,
+      "field_word_combination": "cat",
+      "filters": [
+        "TransformLowerCaseFilter"
+      ],
+      "hidden_size": 150,
+      "layer_norm": false,
+      "lstm_hidden_size": 128,
+      "lstm_layers": 1,
+      "model": "linear",
+      "scaled_attention": true,
+      "txt_field_emb_size": 5,
+      "update_embedding": false,
+      "use_categorical": false,
+      "use_residual": true,
+      "graph": {
+        "construction_strategy": "multi_modal",
+        "dim": 128,
+        "dropout": 0.1,
+        "edge_construction": {
+          "categorical_similarity": true,
+          "developer_assignment": true,
+          "semantic_threshold": 0.3,
+          "temporal_proximity": true
+        },
+        "emb_path": "/root/autodl-fs/kibana/graph_out/graph_emb.npy",
+        "enabled": true,
+        "graph_type": "heterogeneous",
+        "map_path": "/root/autodl-fs/kibana/graph_out/report_id_map.json",
+        "max_neighbors": 20,
+        "node_features": {
+          "categorical_features": true,
+          "semantic_similarity": true,
+          "text_embeddings": true
+        },
+        "self_loops": true
+      },
+      "gnn": {
+        "activation": "relu",
+        "aggregation": "mean",
+        "attention_dropout": 0.1,
+        "attention_heads": 8,
+        "dropout": 0.2,
+        "hidden_dim": 128,
+        "layers": 3,
+        "normalization": "batch_norm",
+        "output_dim": 128,
+        "residual_connections": true,
+        "type": "graphsage"
+      },
+      "graph_fusion": {
+        "attention_mechanism": "cross_attention",
+        "fusion_method": "adaptive_gate",
+        "fusion_weights": {
+          "graph_features": 0.4,
+          "text_features": 0.6
+        },
+        "gate_network": {
+          "activation": "relu",
+          "dropout": 0.1,
+          "hidden_layers": [
+            128,
+            64
+          ]
+        },
+        "normalization": "layer_norm"
+      }
+    },
+    "frequency": false,
+    "lexicon": "/root/autodl-fs/kibana/glove_42B_300d_kibana.lxc",
+    "matching": {
+      "attention": "dot_product",
+      "attention_hidden_size": 200,
+      "comparison_func": "submult+nn",
+      "comparison_hidden_size": 100,
+      "domain_aware_attention": false,
+      "domain_gate_hidden": 32,
+      "domain_gate_mode": "mul",
+      "dropout": 0.0,
+      "layer_norm": false,
+      "residual": true,
+      "scaled_attention": true,
+      "separate_alignment": false,
+      "separate_config": {
+        "categorical": {
+          "attention_hidden": 64,
+          "strategy": "semantic_similarity"
+        },
+        "description": {
+          "attention_hidden": 200,
+          "comparison_func": "submult+nn",
+          "strategy": "hierarchical_attention"
+        },
+        "summary": {
+          "attention_hidden": 150,
+          "comparison_func": "submult+nn",
+          "strategy": "soft_attention"
+        }
+      },
+      "separate_dropout": 0.1,
+      "separate_fusion_dropout": 0.1,
+      "separate_layer_norm": false,
+      "type": "full"
+    },
+    "norm_word_embedding": false,
+    "sent_representation": null,
+    "tokenizer": "white_space",
+    "word_embedding": "/root/autodl-fs/kibana/glove_42B_300d_kibana.npy"
+  },
+  "cuda": true,
+  "database_name": "kibana",
+  "epochs": 50,
+  "fusion_weight": 0.45,
+  "l2": 0.0,
+  "llm_api_base": "http://127.0.0.1:8002/v1/mistral/chat/completions",
+  "llm_auto_mode": false,
+  "llm_diversify_tail": false,
+  "llm_fusion_mode": "score",
+  "llm_gating_threshold": 0.2,
+  "llm_model_name": "mistral-7b-instruct-v0.3",
+  "llm_prompt_style": "simple",
+  "llm_special_token_boost": false,
+  "llm_topn": 30,
+  "llm_use_bm25_prior": false,
+  "llm_use_rrf": false,
+  "load": null,
+  "loss": "bce",
+  "lr": 0.002,
+  "lr_scheduler": {
+    "decay": 0.05,
+    "min_lr": 1e-06,
+    "step_size": 1,
+    "type": "linear",
+    "warmup_epochs": 5
+  },
+  "margin": 0,
+  "neg_pair_generator": {
+    "enable_hard_mining": true,
+    "enable_hierarchical_mining": false,
+    "hard_negative_ratio": 1.0,
+    "hierarchical_ratios": {
+      "level1_ratio": 0.3,
+      "level2_ratio": 0.3,
+      "level3_ratio": 0.1
+    },
+    "hierarchical_thresholds": {
+      "level1": {
+        "high": 0.4,
+        "low": 0.1
+      },
+      "level2": {
+        "high": 0.7,
+        "low": 0.4
+      },
+      "level3": {
+        "high": 0.9,
+        "low": 0.7
+      }
+    },
+    "k": 0,
+    "level_specific_strategies": {
+      "level1": "semantic_similarity",
+      "level2": "structural_similarity",
+      "level3": "keyword_overlap"
+    },
+    "n_tries": 100,
+    "pre_list_file": null,
+    "preselected_length": null,
+    "random_anchor": true,
+    "rate": 1,
+    "similarity_threshold_high": 0.95,
+    "similarity_threshold_low": 0.1,
+    "training": "/root/autodl-fs/kibana/training_kibana.txt",
+    "type": "non_negative"
+  },
+  "optimizer": "adam",
+  "pair_test_dataset": null,
+  "pairs_training": "/root/autodl-fs/kibana/training_kibana_pairs_random_1.txt",
+  "pairs_validation": "/root/autodl-fs/kibana/validation_kibana_pairs_random_1.txt",
+  "random_switch": true,
+  "ranking_batch_size": 1024,
+  "ranking_n_workers": 4,
+  "ranking_result_file": null,
+  "recall_estimation": null,
+  "recall_estimation_train": null,
+  "recall_rate": {
+    "dataset": "/root/autodl-fs/kibana/test_kibana.txt",
+    "group_by_master": true,
+    "result_file": null,
+    "type": "sun2011",
+    "window": 365
+  },
+  "rep": {
+    "input": null,
+    "k": 1000,
+    "model": null,
+    "neg_training": 10000,
+    "rate": 1,
+    "training": null
+  },
+  "rr_scorer": "general",
+  "rr_train_epoch": 100,
+  "rr_val_epoch": 100,
+  "sample_size_rr_tr": 0,
+  "sample_size_rr_val": 0,
+  "save": null,
+  "save_by_epoch": null,
+  "seed": 789,
+  "use_llm_rerank": true
+}

@@ -1,0 +1,42 @@
+GHL_BD KIBANA dataset experiment results
+======================================================================
+Extraction time: 2025-09-21 11:33:17
+Dataset: KIBANA
+Number of log files: 5
+Successfully extracted: 5 run(s)
+
+Run 1:
+  RR@1:  0.2989
+  RR@5:  0.5761
+  RR@10: 0.6304
+  RR@20: 0.7065
+  MAP:   0.4218
+
+Run 2:
+  RR@1:  0.3098
+  RR@5:  0.5652
+  RR@10: 0.6522
+  RR@20: 0.7174
+  MAP:   0.4179
+
+Run 3:
+  RR@1:  0.3152
+  RR@5:  0.5435
+  RR@10: 0.6141
+  RR@20: 0.6902
+  MAP:   0.4119
+
+Run 4:
+  RR@1:  0.3098
+  RR@5:  0.5652
+  RR@10: 0.6359
+  RR@20: 0.6902
+  MAP:   0.4234
+
+Run 5:
+  RR@1:  0.3043
+  RR@5:  0.5652
+  RR@10: 0.6467
+  RR@20: 0.7065
+  MAP:   0.4192
+

@@ -1,0 +1,42 @@
+GHL_BD HADOOP dataset experiment results
+======================================================================
+Extraction time: 2025-09-21 11:33:17
+Dataset: HADOOP
+Number of log files: 5
+Successfully extracted: 5 run(s)
+
+Run 1:
+  RR@1:  0.3804
+  RR@5:  0.5435
+  RR@10: 0.5870
+  RR@20: 0.6630
+  MAP:   0.4523
+
+Run 2:
+  RR@1:  0.3587
+  RR@5:  0.5978
+  RR@10: 0.6630
+  RR@20: 0.6848
+  MAP:   0.4598
+
+Run 3:
+  RR@1:  0.4783
+  RR@5:  0.6196
+  RR@10: 0.6630
+  RR@20: 0.6957
+  MAP:   0.5400
+
+Run 4:
+  RR@1:  0.4783
+  RR@5:  0.6196
+  RR@10: 0.6630
+  RR@20: 0.6957
+  MAP:   0.5395
+
+Run 5:
+  RR@1:  0.4130
+  RR@5:  0.6304
+  RR@10: 0.6630
+  RR@20: 0.6957
+  MAP:   0.4967
+

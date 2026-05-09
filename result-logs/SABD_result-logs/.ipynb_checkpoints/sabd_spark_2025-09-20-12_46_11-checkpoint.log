@@ -1,0 +1,330 @@
+2025-09-20 Saturday 12:46:11:INFO: {'bug_database': '/root/autodl-fs/spark/spark_soft_clean.json', 'database_name': 'spark', 'epochs': 12, 'lr': 0.001, 'l2': 0.0, 'batch_size': 256, 'ranking_batch_size': 512, 'ranking_n_workers': 2, 'cuda': True, 'cache_folder': None, 'pairs_training': '/root/autodl-fs/spark/training_spark_pairs_random_1.txt', 'pairs_validation': '/root/autodl-fs/spark/validation_spark_pairs_random_1.txt', 'neg_pair_generator': {'type': 'non_negative', 'training': '/root/autodl-fs/spark/training_spark.txt', 'rate': 1, 'pre_list_file': None, 'k': 0, 'n_tries': 15, 'preselected_length': None, 'random_anchor': True}, 'loss': 'bce', 'margin': 0, 'categorical': {'lexicons': '/root/autodl-fs/spark/categorical_lexicons.json', 'bn_last_layer': False, 'emb_size': 20, 'hidden_sizes': [40], 'dropout': 0.0, 'activation': 'relu', 'batch_normalization': False, 'layer_norm': False}, 'compare_aggregation': {'word_embedding': '/root/autodl-fs/spark/glove_42B_300d_spark.npy', 'norm_word_embedding': False, 'lexicon': '/root/autodl-fs/spark/glove_42B_300d_spark.lxc', 'sent_representation': None, 'tokenizer': 'white_space', 'bow': False, 'frequency': False, 'extractor': {'update_embedding': False, 'filters': ['TransformLowerCaseFilter'], 'hidden_size': 150, 'dropout': 0.0, 'layer_norm': False, 'txt_field_emb_size': 5, 'field_word_combination': 'cat', 'emb_dropout': 0.0, 'scaled_attention': True, 'model': 'linear', 'use_categorical': False, 'bidirectional': True}, 'matching': {'type': 'full', 'scaled_attention': True, 'comparison_hidden_size': 100, 'dropout': 0.0, 'residual': True, 'layer_norm': False, 'attention_hidden_size': 200, 'attention': 'dot_product', 'comparison_func': 'submult+nn'}, 'aggregate': {'model': 'lstm', 'window': [3, 4, 5], 'nfilters': 100, 'hidden_size': 150, 'dropout': 0.0, 'bidirectional': True, 'num_layers': 1, 'self_att_hidden': 50, 'layer_norm': False, 'n_hops': 20}, 'classifier': {'hidden_size': [300], 'output_act': 'sigmoid', 'hadamard_diff_textual': True, 'hadamard_diff_categorical': True, 'textual_hidden_layer': 600, 'categorical_hidden_layer': 40, 'categorical_dropout': 0.0, 'dropout': 0.0, 'only_candidate': False, 'layer_norm': False, 'batch_normalization': False}}, 'random_switch': True, 'recall_estimation_train': None, 'recall_estimation': None, 'sample_size_rr_tr': 0, 'sample_size_rr_val': 0, 'rr_val_epoch': 100, 'rr_train_epoch': 100, 'ranking_result_file': None, 'optimizer': 'adam', 'lr_scheduler': None, 'save': None, 'save_by_epoch': None, 'load': None, 'recall_rate': {'type': 'sun2011', 'dataset': '/root/autodl-fs/spark/test_spark.txt', 'result_file': None, 'group_by_master': True, 'window': 365}, 'pair_test_dataset': None, 'rep': {'model': None, 'input': None, 'training': None, 'rate': 1, 'neg_training': 10000, 'k': 1000}, 'rr_scorer': 'general', 'seed': 42}
+2025-09-20 Saturday 12:46:11:INFO: It started at: 2025-09-20 12:46:11.572584
+2025-09-20 Saturday 12:46:11:INFO: Turning CUDA on
+2025-09-20 Saturday 12:46:11:INFO: Using Categorical Information.
+2025-09-20 Saturday 12:46:12:INFO: Lexicon size: 16260
+2025-09-20 Saturday 12:46:12:INFO: Word Embedding size: 300
+2025-09-20 Saturday 12:46:12:INFO: Use white space tokenizer to tokenize summary information
+2025-09-20 Saturday 12:46:12:INFO: BoW=False and TF=False
+2025-09-20 Saturday 12:46:12:INFO: Using Summary and Description information.
+2025-09-20 Saturday 12:46:12:INFO: Using BCE Loss: margin=0
+2025-09-20 Saturday 12:46:12:INFO: Non Negative Pair Generator
+2025-09-20 Saturday 12:46:12:INFO: Using the following dataset to generate negative examples: Database: spark; Order by Date; Master report is the newest oneWe keep nested master reports; Database: spark; Order by Date; Master report is the newest oneWe keep nested master reports;. Number of bugs in the training: 6738
+2025-09-20 Saturday 12:46:12:INFO: Training size: 838
+2025-09-20 Saturday 12:46:12:INFO: Validation size: 26
+2025-09-20 Saturday 12:46:12:INFO: Adam
+2025-09-20 Saturday 12:46:12:INFO: Scheduler: Constant
+2025-09-20 Saturday 12:46:12:INFO: Epoch: 1
+2025-09-20 Saturday 12:46:12:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'value', 'value': 0.6443914081145584, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'sum', 'value': 583.9035803079605, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 1, 'value': 0.6967823154032942, 'sum': 583.9035803079605, 'num_example': 838}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.533476472185449, 0.464254854971583), 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 434, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 1, 'value': 0.5178997613365155, 'num_correct': 434, 'num_example': 838}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d03d0>', 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7490>', 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 1, 'value': 0.5142857142857142, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7490>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7490>'}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 1, 'value': 0.6443914081145584, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7490>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7490>'}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'value', 'value': 0.0, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'sum', 'value': 18.501028060913086, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 1, 'value': 0.711578002342811, 'sum': 18.501028060913086, 'num_example': 26}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.3986365978534405, 0.5991962506220891), 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 13, 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 1, 'value': 0.5, 'num_correct': 13, 'num_example': 26}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0a90>', 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0a90>', 'epoch': 1}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 1, 'value': 0.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0a90>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0a90>'}
+2025-09-20 Saturday 12:46:14:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 1, 'value': 0.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0a90>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0a90>'}
+2025-09-20 Saturday 12:46:14:INFO: Epoch: 2
+2025-09-20 Saturday 12:46:14:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'value', 'value': 0.00954653937947494, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'sum', 'value': 584.3097397089005, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 2, 'value': 0.6972669924927213, 'sum': 584.3097397089005, 'num_example': 838}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.41709646120276256, 0.5735426290507533), 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 423, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 2, 'value': 0.5047732696897375, 'num_correct': 423, 'num_example': 838}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0df0>', 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c71c0>', 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 2, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c71c0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c71c0>'}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 2, 'value': 0.00954653937947494, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c71c0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c71c0>'}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'value', 'value': 0.3076923076923077, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'sum', 'value': 17.843143463134766, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 2, 'value': 0.6862747485821064, 'sum': 17.843143463134766, 'num_example': 26}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.48639495556171125, 0.5062464567331167), 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 16, 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 2, 'value': 0.6153846153846154, 'num_correct': 16, 'num_example': 26}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0850>', 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0850>', 'epoch': 2}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 2, 'value': 0.8, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0850>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0850>'}
+2025-09-20 Saturday 12:46:15:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 2, 'value': 0.3076923076923077, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0850>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0850>'}
+2025-09-20 Saturday 12:46:16:INFO: Epoch: 3
+2025-09-20 Saturday 12:46:16:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'value', 'value': 0.7899761336515513, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'sum', 'value': 556.0707566738129, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 3, 'value': 0.6635689220451227, 'sum': 556.0707566738129, 'num_example': 838}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.4871855305601134, 0.48192087505768477), 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 657, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 3, 'value': 0.7840095465393795, 'num_correct': 657, 'num_example': 838}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d12a0>', 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7700>', 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 3, 'value': 0.7806603773584906, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7700>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7700>'}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 3, 'value': 0.7899761336515513, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7700>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c7700>'}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'value', 'value': 0.15384615384615385, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'sum', 'value': 17.47432518005371, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 3, 'value': 0.6720894300020658, 'sum': 17.47432518005371, 'num_example': 26}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.4126231853778546, 0.5536203751197228), 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 15, 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 3, 'value': 0.5769230769230769, 'num_correct': 15, 'num_example': 26}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0790>', 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0790>', 'epoch': 3}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 3, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0790>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0790>'}
+2025-09-20 Saturday 12:46:17:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 3, 'value': 0.15384615384615385, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0790>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0790>'}
+2025-09-20 Saturday 12:46:17:INFO: Epoch: 4
+2025-09-20 Saturday 12:46:17:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'value', 'value': 0.522673031026253, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'sum', 'value': 480.4678417444229, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 4, 'value': 0.5733506464730583, 'sum': 480.4678417444229, 'num_example': 838}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.3932667939361354, 0.46429755181287524), 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 622, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 4, 'value': 0.7422434367541766, 'num_correct': 622, 'num_example': 838}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d17b0>', 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d17b0>', 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 4, 'value': 0.9319148936170213, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d17b0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d17b0>'}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 4, 'value': 0.522673031026253, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d17b0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d17b0>'}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'value', 'value': 0.38461538461538464, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'sum', 'value': 15.85226058959961, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 4, 'value': 0.6097023303692157, 'sum': 15.85226058959961, 'num_example': 26}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.24473892725431, 0.5558759249173678), 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 18, 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 4, 'value': 0.6923076923076923, 'num_correct': 18, 'num_example': 26}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1030>', 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1030>', 'epoch': 4}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 4, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1030>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1030>'}
+2025-09-20 Saturday 12:46:18:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 4, 'value': 0.38461538461538464, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1030>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1030>'}
+2025-09-20 Saturday 12:46:18:INFO: Epoch: 5
+2025-09-20 Saturday 12:46:18:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'value', 'value': 0.7780429594272077, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'sum', 'value': 350.0878466963768, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 5, 'value': 0.4177659268453184, 'sum': 350.0878466963768, 'num_example': 838}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.2798052596590684, 0.2911163252691665), 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 687, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 5, 'value': 0.8198090692124105, 'num_correct': 687, 'num_example': 838}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1c90>', 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1c90>', 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 5, 'value': 0.8489583333333334, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1c90>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1c90>'}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 5, 'value': 0.7780429594272077, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1c90>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1c90>'}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'value', 'value': 0.38461538461538464, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'sum', 'value': 20.082582473754883, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 5, 'value': 0.7724070182213416, 'sum': 20.082582473754883, 'num_example': 26}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.07390299210181603, 0.5725071613605206), 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 18, 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 5, 'value': 0.6923076923076923, 'num_correct': 18, 'num_example': 26}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d14e0>', 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d14e0>', 'epoch': 5}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 5, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d14e0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d14e0>'}
+2025-09-20 Saturday 12:46:19:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 5, 'value': 0.38461538461538464, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d14e0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d14e0>'}
+2025-09-20 Saturday 12:46:19:INFO: Epoch: 6
+2025-09-20 Saturday 12:46:19:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'value', 'value': 0.8329355608591885, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'sum', 'value': 273.7926258444786, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 6, 'value': 0.3267215105542704, 'sum': 273.7926258444786, 'num_example': 838}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.18751457141521152, 0.18822750555871495), 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 725, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 6, 'value': 0.8651551312649165, 'num_correct': 725, 'num_example': 838}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2110>', 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2110>', 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 6, 'value': 0.8903061224489796, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2110>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2110>'}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 6, 'value': 0.8329355608591885, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2110>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2110>'}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'value', 'value': 0.38461538461538464, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'sum', 'value': 17.596479415893555, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 6, 'value': 0.6767876698420598, 'sum': 17.596479415893555, 'num_example': 26}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.06199877537213839, 0.5213076518132136), 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 18, 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 6, 'value': 0.6923076923076923, 'num_correct': 18, 'num_example': 26}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1a20>', 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1a20>', 'epoch': 6}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 6, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1a20>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1a20>'}
+2025-09-20 Saturday 12:46:20:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 6, 'value': 0.38461538461538464, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1a20>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1a20>'}
+2025-09-20 Saturday 12:46:20:INFO: Epoch: 7
+2025-09-20 Saturday 12:46:20:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'value', 'value': 0.8615751789976134, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'sum', 'value': 226.06590428948402, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 7, 'value': 0.2697683822070215, 'sum': 226.06590428948402, 'num_example': 838}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.1479015486906138, 0.16301912681015124), 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 742, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 7, 'value': 0.8854415274463007, 'num_correct': 742, 'num_example': 838}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1e70>', 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c69e0>', 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 7, 'value': 0.9047619047619048, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c69e0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c69e0>'}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 7, 'value': 0.8615751789976134, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c69e0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4da2c69e0>'}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'value', 'value': 0.6153846153846154, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'sum', 'value': 11.359228134155273, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 7, 'value': 0.4368933897752028, 'sum': 11.359228134155273, 'num_example': 26}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.09251675238976112, 0.40095938169039214), 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 21, 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 7, 'value': 0.8076923076923077, 'num_correct': 21, 'num_example': 26}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1ed0>', 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1ed0>', 'epoch': 7}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 7, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1ed0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1ed0>'}
+2025-09-20 Saturday 12:46:21:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 7, 'value': 0.6153846153846154, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1ed0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1ed0>'}
+2025-09-20 Saturday 12:46:22:INFO: Epoch: 8
+2025-09-20 Saturday 12:46:22:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'value', 'value': 0.8854415274463007, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'sum', 'value': 182.85272178053856, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 8, 'value': 0.2182013386402608, 'sum': 182.85272178053856, 'num_example': 838}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.12201973362014516, 0.15104145195717458), 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 763, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 8, 'value': 0.9105011933174224, 'num_correct': 763, 'num_example': 838}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1750>', 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd50af10460>', 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 8, 'value': 0.9321608040201005, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd50af10460>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd50af10460>'}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 8, 'value': 0.8854415274463007, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd50af10460>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd50af10460>'}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'value', 'value': 0.6153846153846154, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'sum', 'value': 9.725553512573242, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 8, 'value': 0.37405975048358625, 'sum': 9.725553512573242, 'num_example': 26}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.0857091867006742, 0.3496044965890738), 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 21, 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 8, 'value': 0.8076923076923077, 'num_correct': 21, 'num_example': 26}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2320>', 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2320>', 'epoch': 8}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 8, 'value': 1.0, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2320>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2320>'}
+2025-09-20 Saturday 12:46:23:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 8, 'value': 0.6153846153846154, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2320>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2320>'}
+2025-09-20 Saturday 12:46:23:INFO: Epoch: 9
+2025-09-20 Saturday 12:46:23:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'value', 'value': 0.8806682577565632, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'sum', 'value': 147.4409367442131, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 9, 'value': 0.175943838596913, 'sum': 147.4409367442131, 'num_example': 838}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.08235290454509435, 0.14349351634842683), 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 773, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 9, 'value': 0.9224343675417661, 'num_correct': 773, 'num_example': 838}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0310>', 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0310>', 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 9, 'value': 0.9609375, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0310>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0310>'}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 9, 'value': 0.8806682577565632, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0310>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0310>'}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9230769230769231, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'sum', 'value': 6.767910480499268, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 9, 'value': 0.2603042492499718, 'sum': 6.767910480499268, 'num_example': 26}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.23067760467529297, 0.11805066695580116), 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 22, 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 9, 'value': 0.8461538461538461, 'num_correct': 22, 'num_example': 26}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0fa0>', 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0fa0>', 'epoch': 9}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 9, 'value': 0.8, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0fa0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0fa0>'}
+2025-09-20 Saturday 12:46:24:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 9, 'value': 0.9230769230769231, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0fa0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0fa0>'}
+2025-09-20 Saturday 12:46:24:INFO: Epoch: 10
+2025-09-20 Saturday 12:46:24:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9331742243436754, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'sum', 'value': 130.66122815012932, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 10, 'value': 0.15592031998822115, 'sum': 130.66122815012932, 'num_example': 838}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.1060130058438795, 0.09821719258383521), 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 790, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 10, 'value': 0.9427207637231504, 'num_correct': 790, 'num_example': 838}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d06a0>', 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d06a0>', 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 10, 'value': 0.9513381995133819, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d06a0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d06a0>'}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 10, 'value': 0.9331742243436754, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d06a0>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d06a0>'}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9230769230769231, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'sum', 'value': 5.6438798904418945, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 10, 'value': 0.2170723034785344, 'sum': 5.6438798904418945, 'num_example': 26}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.14441326031318077, 0.11970927165104793), 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 23, 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 10, 'value': 0.8846153846153846, 'num_correct': 23, 'num_example': 26}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2140>', 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2140>', 'epoch': 10}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 10, 'value': 0.8571428571428571, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2140>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2140>'}
+2025-09-20 Saturday 12:46:25:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 10, 'value': 0.9230769230769231, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2140>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d2140>'}
+2025-09-20 Saturday 12:46:25:INFO: Epoch: 11
+2025-09-20 Saturday 12:46:25:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9618138424821002, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'sum', 'value': 113.01117759943008, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 11, 'value': 0.13485820715922445, 'sum': 113.01117759943008, 'num_example': 838}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.09330431828919913, 0.060389035072417704), 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 798, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 11, 'value': 0.9522673031026253, 'num_correct': 798, 'num_example': 838}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0f40>', 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0f40>', 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 11, 'value': 0.9437939110070258, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0f40>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0f40>'}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 11, 'value': 0.9618138424821002, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0f40>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0f40>'}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9230769230769231, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'sum', 'value': 5.865915298461914, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 11, 'value': 0.22561212686391977, 'sum': 5.865915298461914, 'num_example': 26}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.17728119630080003, 0.08625529362605168), 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 22, 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 11, 'value': 0.8461538461538461, 'num_correct': 22, 'num_example': 26}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0130>', 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0130>', 'epoch': 11}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 11, 'value': 0.8, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0130>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0130>'}
+2025-09-20 Saturday 12:46:26:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 11, 'value': 0.9230769230769231, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0130>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0130>'}
+2025-09-20 Saturday 12:46:26:INFO: Epoch: 12
+2025-09-20 Saturday 12:46:26:INFO: LR: 0.001
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9594272076372315, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'sum', 'value': 129.47630243003368, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'num_example', 'value': 838, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'training_loss', 'epoch': 12, 'value': 0.15450632748214044, 'sum': 129.47630243003368, 'num_example': 838}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'training_dist_target', 'value': (0.10496512403920613, 0.06584727166660646), 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 787, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'training_acc', 'epoch': 12, 'value': 0.9391408114558473, 'num_correct': 787, 'num_example': 838}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1090>', 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1090>', 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'training_precision', 'epoch': 12, 'value': 0.9220183486238532, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1090>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1090>'}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'training_recall', 'epoch': 12, 'value': 0.9594272076372315, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1090>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d1090>'}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'value', 'value': 0.9230769230769231, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'sum', 'value': 4.602207183837891, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'num_example', 'value': 26, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'validation_loss', 'epoch': 12, 'value': 0.17700796860914964, 'sum': 4.602207183837891, 'num_example': 26}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'validation_dist_target', 'value': (0.1001597001002385, 0.12294461176945613), 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'num_correct', 'value': 24, 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'validation_acc', 'epoch': 12, 'value': 0.9230769230769231, 'num_correct': 24, 'num_example': 26}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'positive', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0b80>', 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'total', 'value': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0b80>', 'epoch': 12}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'validation_precision', 'epoch': 12, 'value': 0.9230769230769231, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0b80>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0b80>'}
+2025-09-20 Saturday 12:46:27:INFO: {'type': 'metric', 'label': 'validation_recall', 'epoch': 12, 'value': 0.9230769230769231, 'positive': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0b80>', 'total': '<ignite.metrics.metrics_lambda.MetricsLambda object at 0x7fd4c51d0b80>'}
+2025-09-20 Saturday 12:46:27:INFO: Calculating recall rate: sun2011
+2025-09-20 Saturday 12:47:28:INFO: [] Throughput: 1.340346450148432 bugs per second (bugs=81 ,seconds=60.43213677406311)
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 1, 'rate': 0.2345679012345679, 'hit': 19, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 2, 'rate': 0.2839506172839506, 'hit': 23, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 3, 'rate': 0.2962962962962963, 'hit': 24, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 4, 'rate': 0.345679012345679, 'hit': 28, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 5, 'rate': 0.37037037037037035, 'hit': 30, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 6, 'rate': 0.38271604938271603, 'hit': 31, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 7, 'rate': 0.3950617283950617, 'hit': 32, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 8, 'rate': 0.3950617283950617, 'hit': 32, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 9, 'rate': 0.4074074074074074, 'hit': 33, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 10, 'rate': 0.4074074074074074, 'hit': 33, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 11, 'rate': 0.4074074074074074, 'hit': 33, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 12, 'rate': 0.4074074074074074, 'hit': 33, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 13, 'rate': 0.4074074074074074, 'hit': 33, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 14, 'rate': 0.4074074074074074, 'hit': 33, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 15, 'rate': 0.41975308641975306, 'hit': 34, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 16, 'rate': 0.41975308641975306, 'hit': 34, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 17, 'rate': 0.4444444444444444, 'hit': 36, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 18, 'rate': 0.4444444444444444, 'hit': 36, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 19, 'rate': 0.4444444444444444, 'hit': 36, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'recall_rate', 'k': 20, 'rate': 0.4444444444444444, 'hit': 36, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: {'type': 'metric', 'label': 'MAP', 'value': 0.29194022799008285, 'sum': 23.64715846719671, 'total': 81, 'epoch': 0}
+2025-09-20 Saturday 12:47:28:INFO: [15, 644, 1, 5, 17, inf, inf, inf, 4, 5, inf, 78, 1, 1, 555, 2, 3, 446, 39, 1, 1, 52, 1, 62, inf, 2, 83, 63, 137, inf, 2, inf, inf, 4, inf, 9, inf, 723, inf, 1, 27, 6, 1, inf, 1140, 1, 1, 32, inf, 1251, 1735, 35, 1, 212, 1, 1, inf, 1, 17, 7, 1, 374, inf, 1, 256, 184, 54, 395, 2, 59, 121, inf, 49, 1, 1, 103, 4, 1585, 1, 4, inf]
+2025-09-20 Saturday 12:47:28:INFO: It completed at: 2025-09-20 12:47:28.457391
+2025-09-20 Saturday 12:47:28:INFO: Completed after: 0:01:16.884807
